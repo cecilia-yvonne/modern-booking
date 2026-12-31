@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Seaview Hotel - a refined oceanfront stay in Nyali, Mombasa.">
+    <title>Seaview Hotel | Coastal luxury in Mombasa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: '#102a43',
+                        ocean: '#0f766e',
+                        sand: '#f8f5ef',
+                        gold: '#c9953d'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui'],
+                        display: ['"DM Serif Display"', 'Georgia', 'serif']
+                    },
+                    boxShadow: {
+                        soft: '0 20px 60px rgba(16, 42, 67, .12)'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: Inter, sans-serif; }
+        .hero { background: linear-gradient(90deg, rgba(7, 30, 48, .82), rgba(7, 30, 48, .2)), url('images/pool.jpg') center/cover; }
+        .modal-backdrop { background: rgba(5, 25, 38, .72); backdrop-filter: blur(7px); }
+        .fade-up { animation: fadeUp .7s ease both; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-sand text-slate-700 antialiased">
+    <div id="root"></div>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel">
+        const { useState } = React;
+
+        const rooms = [
+            { name: 'Coastal Single', price: '1,500', image: 'images/room.jpg', detail: 'A calm, beautifully finished retreat for one.', tags: ['Wi-Fi', 'Air conditioning', 'Smart TV'] },
+            { name: 'Ocean Double', price: '2,800', image: 'images/bl.jpg', detail: 'A spacious room with a balcony and sea breeze.', tags: ['Ocean view', 'Mini bar', 'Breakfast'] },
+            { name: 'Executive Suite', price: '3,200', image: 'images/bn.jpg', detail: 'Extra space, privacy and thoughtful service.', tags: ['Jacuzzi', 'Living room', 'Butler service'] }
+        ];
+
+        const dishes = [
+            { name: 'Chicken & chips', price: '500', image: 'images/bd.jpg' },
+            { name: 'Signature beef burger', price: '800', image: 'images/ba.jpg' },
+            { name: 'Tropical cocktail', price: '800', image: 'images/bh.jpg' },
+            { name: 'Garden vegetable pizza', price: '1,200', image: 'images/bk.jpg' }
+        ];
+
+        function Header({ onLogin, onRegister }) {
+            const [open, setOpen] = useState(false);
+            return <header className="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-ink/95 text-white backdrop-blur">
+                <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+                    <a href="#" className="flex items-center gap-3" aria-label="Seaview Hotel home">
+                        <span className="grid h-10 w-10 place-items-center rounded-full bg-gold text-lg font-bold text-white">S</span>
+                        <span><strong className="block font-display text-xl tracking-wide">Seaview</strong><small className="text-[10px] uppercase tracking-[.28em] text-slate-300">Hotel & retreat</small></span>
+                    </a>
+                    <button className="rounded-lg p-2 md:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}>☰</button>
+                    <nav className={`${open ? 'absolute left-0 right-0 top-full flex' : 'hidden'} flex-col gap-1 bg-ink p-5 md:static md:flex md:flex-row md:items-center md:gap-7 md:bg-transparent md:p-0`}>
+                        <a className="py-2 text-sm text-slate-200 hover:text-white" href="#stay" onClick={() => setOpen(false)}>Stay</a>
+                        <a className="py-2 text-sm text-slate-200 hover:text-white" href="#dining" onClick={() => setOpen(false)}>Dining</a>
+                        <a className="py-2 text-sm text-slate-200 hover:text-white" href="#wellness" onClick={() => setOpen(false)}>Wellness</a>
+                        <a className="py-2 text-sm text-slate-200 hover:text-white" href="#about" onClick={() => setOpen(false)}>Our story</a>
+                        <button className="mt-2 rounded-full border border-white/40 px-5 py-2 text-sm font-semibold hover:border-gold hover:text-gold md:mt-0" onClick={onLogin}>Sign in</button>
+                        <button className="rounded-full bg-gold px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-gold/20 hover:bg-amber-500" onClick={onRegister}>Plan your stay</button>
+                    </nav>
+                </div>
+            </header>;
+        }
+
+        function Hero({ onRegister }) {
+            return <section className="hero flex min-h-[720px] items-center pt-24 text-white">
+                <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 py-24 lg:grid-cols-[1.1fr_.9fr] lg:px-8">
+                    <div className="max-w-2xl self-center fade-up">
+                        <p className="mb-6 text-xs font-bold uppercase tracking-[.35em] text-amber-300">A quieter kind of luxury</p>
+                        <h1 className="font-display text-5xl leading-[1.05] sm:text-6xl lg:text-8xl">Your coast.<br /><span className="text-amber-300">Your escape.</span></h1>
+                        <p className="mt-7 max-w-xl text-lg leading-8 text-slate-200">Wake to the Indian Ocean, slow down with warm Kenyan hospitality and make room for the moments that matter.</p>
+                        <div className="mt-10 flex flex-wrap gap-4">
+                            <button onClick={onRegister} className="rounded-full bg-gold px-7 py-4 font-semibold text-white transition hover:-translate-y-1 hover:bg-amber-500">Reserve your room <span aria-hidden="true">→</span></button>
+                            <a href="#stay" className="rounded-full border border-white/50 px-7 py-4 font-semibold transition hover:-translate-y-1 hover:border-white hover:bg-white/10">Explore Seaview</a>
+                        </div>
+                    </div>
+                    <div className="hidden items-end justify-end lg:flex">
+                        <div className="w-72 rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur-md">
+                            <p className="text-3xl text-amber-300">4.9/5</p>
+                            <p className="mt-2 text-sm text-slate-200">Loved by guests who come for the ocean and stay for the feeling.</p>
+                            <div className="mt-5 border-t border-white/20 pt-4 text-xs uppercase tracking-widest text-slate-300">Nyali · Mombasa · Kenya</div>
+                        </div>
+                    </div>
+                </div>
+            </section>;
+        }
+
+        function RoomCard({ room, onRegister }) {
+            return <article className="group overflow-hidden rounded-2xl bg-white shadow-soft transition duration-300 hover:-translate-y-2">
+                <div className="relative overflow-hidden"><img className="h-64 w-full object-cover transition duration-700 group-hover:scale-105" src={room.image} alt={room.name} /><span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink">From KES {room.price}</span></div>
+                <div className="p-6"><h3 className="font-display text-2xl text-ink">{room.name}</h3><p className="mt-2 text-sm leading-6 text-slate-500">{room.detail}</p><div className="mt-4 flex flex-wrap gap-2">{room.tags.map(tag => <span key={tag} className="rounded-full bg-sand px-3 py-1 text-xs text-slate-600">{tag}</span>)}</div><button onClick={onRegister} className="mt-6 w-full rounded-xl bg-ink py-3 text-sm font-semibold text-white hover:bg-ocean">Book this room</button></div>
+            </article>;
+        }
+
+        function Modal({ type, onClose, switchType }) {
+            const login = type === 'login';
+            return <div className="modal-backdrop fixed inset-0 z-50 grid place-items-center p-5" role="dialog" aria-modal="true" aria-labelledby="modal-title" onMouseDown={onClose}>
+                <div className="relative w-full max-w-md rounded-3xl bg-white p-7 shadow-2xl" onMouseDown={event => event.stopPropagation()}>
+                    <button className="absolute right-5 top-4 text-2xl text-slate-400 hover:text-ink" onClick={onClose} aria-label="Close dialog">×</button>
+                    <p className="text-xs font-bold uppercase tracking-[.25em] text-ocean">Seaview members</p>
+                    <h2 id="modal-title" className="mt-2 font-display text-3xl text-ink">{login ? 'Welcome back' : 'Begin your escape'}</h2>
+                    <p className="mt-2 text-sm text-slate-500">{login ? 'Sign in to manage your stay and orders.' : 'Create an account to book rooms, order dining and more.'}</p>
+                    <form className="mt-7 space-y-4" action={login ? 'login.php' : 'register.php'} method="POST">
+                        {!login && <label className="block text-sm font-medium text-slate-600">Full name<input className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-ocean focus:ring-2 focus:ring-ocean/10" type="text" name="name" required /></label>}
+                        <label className="block text-sm font-medium text-slate-600">Email address<input className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-ocean focus:ring-2 focus:ring-ocean/10" type="email" name="email" required /></label>
+                        <label className="block text-sm font-medium text-slate-600">Password<input className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-ocean focus:ring-2 focus:ring-ocean/10" type="password" name="password" minLength="6" required /></label>
+                        <button className="w-full rounded-xl bg-ocean py-3.5 font-semibold text-white hover:bg-teal-800" type="submit" name={login ? 'login' : 'register'}>{login ? 'Sign in' : 'Create account'}</button>
+                    </form>
+                    <p className="mt-5 text-center text-sm text-slate-500">{login ? "Don't have an account?" : 'Already a member?'} <button className="font-semibold text-ocean hover:underline" onClick={switchType}>{login ? 'Create one' : 'Sign in'}</button></p>
+                </div>
+            </div>;
+        }
+
+        function App() {
+            const [modal, setModal] = useState(null);
+            const openRegister = () => setModal('register');
+            return <React.Fragment>
+                <Header onLogin={() => setModal('login')} onRegister={openRegister} />
+                <main>
+                    <Hero onRegister={openRegister} />
+                    <section className="relative z-10 mx-auto -mt-10 grid max-w-5xl gap-4 rounded-2xl bg-white p-5 shadow-soft sm:grid-cols-3 lg:p-7">
+                        <div><p className="text-xs font-bold uppercase tracking-widest text-slate-400">Location</p><p className="mt-2 font-semibold text-ink">Nyali, Mombasa</p></div>
+                        <div><p className="text-xs font-bold uppercase tracking-widest text-slate-400">Stay your way</p><p className="mt-2 font-semibold text-ink">Rooms, dining & wellness</p></div>
+                        <div><p className="text-xs font-bold uppercase tracking-widest text-slate-400">Feel at home</p><p className="mt-2 font-semibold text-ink">Warm service, always</p></div>
+                    </section>
+                    <section id="stay" className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
+                        <div className="mb-10 flex flex-wrap items-end justify-between gap-5"><div><p className="text-xs font-bold uppercase tracking-[.25em] text-ocean">Stay awhile</p><h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">Rooms made for unwinding</h2></div><p className="max-w-md text-sm leading-6 text-slate-500">Thoughtful details, restful spaces and the coast just outside your door.</p></div>
+                        <div className="grid gap-7 md:grid-cols-3">{rooms.map(room => <RoomCard key={room.name} room={room} onRegister={openRegister} />)}</div>
+                    </section>
+                    <section id="dining" className="bg-white px-5 py-24 lg:px-8"><div className="mx-auto max-w-7xl"><div className="mb-10"><p className="text-xs font-bold uppercase tracking-[.25em] text-ocean">Taste the coast</p><h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">Good food, no hurry</h2></div><div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{dishes.map(dish => <article key={dish.name} className="group overflow-hidden rounded-2xl bg-sand"><img className="h-52 w-full object-cover transition duration-500 group-hover:scale-105" src={dish.image} alt={dish.name} /><div className="p-5"><h3 className="font-semibold text-ink">{dish.name}</h3><div className="mt-4 flex items-center justify-between"><span className="font-semibold text-gold">KES {dish.price}</span><button onClick={openRegister} className="text-sm font-semibold text-ocean hover:underline">Order now →</button></div></div></article>)}</div></div></section>
+                    <section id="wellness" className="mx-auto grid max-w-7xl gap-10 px-5 py-24 lg:grid-cols-2 lg:items-center lg:px-8"><img className="h-[420px] w-full rounded-3xl object-cover shadow-soft" src="images/spa3.jpg" alt="Relaxing spa treatment" /><div><p className="text-xs font-bold uppercase tracking-[.25em] text-ocean">Make time for you</p><h2 className="mt-3 font-display text-4xl text-ink sm:text-5xl">Wellness, the coastal way</h2><p className="mt-6 leading-8 text-slate-500">From restorative massages to slow afternoons by the pool, our wellness experiences are designed around one simple idea: you deserve to feel renewed.</p><div className="mt-8 grid grid-cols-2 gap-5 text-sm"><div className="rounded-xl border border-slate-200 p-4"><strong className="block text-ink">Spa rituals</strong><span className="mt-1 block text-slate-500">From KES 1,200</span></div><div className="rounded-xl border border-slate-200 p-4"><strong className="block text-ink">Infinity pool</strong><span className="mt-1 block text-slate-500">Complimentary for guests</span></div></div><button onClick={openRegister} className="mt-8 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white hover:bg-ocean">Plan your experience</button></div></section>
+                    <section id="about" className="bg-ink px-5 py-20 text-center text-white lg:px-8"><div className="mx-auto max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.25em] text-amber-300">A little more than a hotel</p><h2 className="mt-4 font-display text-4xl sm:text-5xl">Come as guests. Leave as friends.</h2><p className="mt-6 leading-8 text-slate-300">Seaview is a premium oceanfront retreat in Nyali, Mombasa, made for long conversations, beautiful sunsets and the kind of rest you can feel.</p><button onClick={openRegister} className="mt-8 rounded-full bg-gold px-7 py-3.5 font-semibold hover:bg-amber-500">Start planning</button></div></section>
+                </main>
+                <footer className="bg-[#0a1c2b] px-5 py-10 text-slate-400 lg:px-8"><div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 text-sm sm:flex-row"><div><p className="font-display text-2xl text-white">Seaview</p><p className="mt-2">Oceanfront calm in Nyali, Mombasa.</p></div><div className="flex gap-6"><a href="#stay" className="hover:text-white">Stay</a><a href="#dining" className="hover:text-white">Dining</a><a href="#wellness" className="hover:text-white">Wellness</a></div><p>© 2025 Seaview Hotel</p></div></footer>
+                {modal && <Modal type={modal} onClose={() => setModal(null)} switchType={() => setModal(modal === 'login' ? 'register' : 'login')} />}
+            </React.Fragment>;
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+</body>
+</html>
